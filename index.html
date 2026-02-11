@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>App da conversao</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3f4f6;
+        --card: #ffffff;
+        --text: #0f172a;
+        --primary: #1d4ed8;
+        --primary-hover: #1e40af;
+        --border: #d1d5db;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        padding: 20px;
+      }
+      h1 {
+        margin-top: 0;
+        margin-bottom: 4px;
+        font-size: 1.35rem;
+      }
+      p.desc {
+        margin-top: 0;
+        color: #334155;
+        font-size: 0.95rem;
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+      }
+      input, select, button {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 1rem;
+      }
+      fieldset {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+      }
+      legend {
+        font-size: 0.9rem;
+        padding: 0 6px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      button {
+        border: none;
+        background: var(--primary);
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      button:hover { background: var(--primary-hover); }
+      .secondary {
+        background: #475569;
+      }
+      .secondary:hover {
+        background: #334155;
+      }
+      .hidden { display: none; }
+      .status {
+        font-size: 0.85rem;
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>App da conversao</h1>
+        <p class="desc">Cadastro dos homens que aceitarão Jesus na montanha. Todos os registros são salvos localmente. Depois use "Transmitir dados" para enviar tudo para o e-mail padrão.</p>
+
+        <form id="cadastroForm">
+          <div class="grid">
+            <div>
+              <label for="numeroTop">Número do TOP</label>
+              <input id="numeroTop" name="numeroTop" type="text" required />
+            </div>
+            <div>
+              <label for="dataConversao">Data da conversão</label>
+              <input id="dataConversao" name="dataConversao" type="date" required />
+            </div>
+            <div>
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" required />
+            </div>
+            <div>
+              <label for="telefone">Número do telefone</label>
+              <input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" required />
+            </div>
+            <div>
+              <label for="nascimento">Data de nascimento</label>
+              <input id="nascimento" name="nascimento" type="date" required />
+            </div>
+            <div>
+              <label for="cidade">Cidade</label>
+              <input id="cidade" name="cidade" type="text" required />
+            </div>
+            <div>
+              <label for="estado">Estado</label>
+              <input id="estado" name="estado" type="text" maxlength="2" placeholder="UF" required />
+            </div>
+            <div>
+              <label for="casado">É casado?</label>
+              <select id="casado" name="casado" required>
+                <option value="nao">Não</option>
+                <option value="sim">Sim</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="esposaContainer" class="hidden">
+            <label for="nomeEsposa">Nome da esposa</label>
+            <input id="nomeEsposa" name="nomeEsposa" type="text" />
+          </div>
+
+          <fieldset>
+            <legend>Filhos</legend>
+            <div class="grid">
+              <div>
+                <label for="qtdFilhos">Quantidade de filhos</label>
+                <input id="qtdFilhos" name="qtdFilhos" type="number" min="0" step="1" value="0" required />
+              </div>
+            </div>
+            <div id="filhosList" class="grid"></div>
+          </fieldset>
+
+          <div class="grid">
+            <button type="submit">Salvar registro</button>
+            <button type="button" id="salvarOffline" class="secondary">Salvar localmente</button>
+            <button type="button" id="transmitirDados">Transmitir dados</button>
+          </div>
+          <p class="status" id="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
